@@ -113,7 +113,9 @@ export const pieces: Piece[] = [
     steps: [
       block("warmup", undefined, [
         "Cat–cow",
+        opt("Dancing lion"),
         "Hip circles",
+        opt("Isolations", "hip, knee, foot, then a compound move"),
         "Tiger → tiger push-up",
         "Open to the side",
         g(["Easy twist", "Thread the needle"], "×3–5"),
@@ -645,12 +647,10 @@ export const classes: ClassPlan[] = [
         "Give yourself a hug",
       ]),
       block("warmup", "Shoulders & wrists", ["Shoulder circles", "Wrist warm-up"]),
-      block("warmup", "Tabletop", [
-        "Cat–cow",
-        "Dancing lion",
-        sub("Hips", ["Hip circles", sub("Isolations", ["Hip", "Knee", "Foot", "Compound move"])]),
-        sub("Shoulders", ["Easy twist", "Thread the needle"]),
-      ]),
+      use(
+        "tabletop-series",
+        "Today: cat–cow, dancing lion, hip circles, isolations, then easy twist and thread the needle.",
+      ),
       block("flow", "1 · Low lunge", [
         "Low lunge",
         "Half hanumasana",
