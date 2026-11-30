@@ -653,7 +653,7 @@ export const classes: ClassPlan[] = [
         },
         "Seated cactus",
       ]),
-      block("flow", "3 · Low lunge", ["Low lunge", "Low lunge twist", "Low lunge cactus", "Reverse low lunge"]),
+      block("flow", "3 · Low lunge", ["Low lunge", "Low lunge twist", "Low lunge eagle arms", "Reverse low lunge"]),
       vin(),
       block("peak", "Backbend", ["Bridge", peak("Wheel")]),
       block("cooldown", undefined, [
