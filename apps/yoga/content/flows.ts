@@ -632,7 +632,7 @@ export const classes: ClassPlan[] = [
       block("warmup", "Tabletop", [
         "Cat–cow",
         "Dancing lion",
-        sub("Hips", ["Hip mobility circles", sub("Isolations", ["Hip", "Knee", "Foot", "Compound move"])]),
+        sub("Hips", ["Hip circles", sub("Isolations", ["Hip", "Knee", "Foot", "Compound move"])]),
         sub("Shoulders", ["Easy twist", "Thread the needle"]),
       ]),
       block("flow", "1 · Low lunge", [
