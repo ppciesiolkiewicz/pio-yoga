@@ -200,6 +200,24 @@ export const pieces: Piece[] = [
     steps: [block("release", undefined, ["Half camel", "Camel → puppy"])],
   },
   {
+    id: "seated-reach-outs",
+    category: "interlude",
+    title: "Seated reach-outs",
+    subtitle: "Arms, palms and neck, sitting down",
+    steps: [
+      block(
+        "release",
+        undefined,
+        [
+          "Rotate the arms in opposite directions, twisting the palms",
+          "Reach out towards the palm, look at it, hold",
+          "Slowly turn the neck the other way, hold",
+        ],
+        "Try different angles for the arms.",
+      ),
+    ],
+  },
+  {
     id: "shoulder-ladder",
     category: "ladder",
     title: "Shoulder ladder",
@@ -364,10 +382,8 @@ export const classes: ClassPlan[] = [
       use("chaturanga-drill"),
       use("sun-salutations", "Striking cobra and reverse tabletop add-ons fit this class."),
       use("shoulder-ladder"),
+      use("seated-reach-outs"),
       block("release", "Seated shoulder & neck release", [
-        "Rotate the arms in opposite directions",
-        "Reach out towards the palm, look at it, hold",
-        "Slowly turn the neck the other way, hold",
         "Seated side bend",
         "Seated grounding with cupped fingers: side neck stretches",
         opt("Reverse tabletop → seated twist, palm touching behind", "v2"),
@@ -644,13 +660,8 @@ export const classes: ClassPlan[] = [
         "Lizard",
       ]),
       vin(),
-      block("flow", "2 · Seated", [
-        {
-          n: "Seated reach-outs",
-          note: "twist the palm and turn the neck; try different angles for the arms",
-        },
-        "Seated eagle arms",
-      ]),
+      use("seated-reach-outs"),
+      block("flow", "2 · Seated", ["Seated eagle arms"]),
       block("flow", "3 · Low lunge", ["Low lunge", "Low lunge twist", { n: "Low lunge cactus", note: "or eagle arms" }, "Reverse low lunge"]),
       vin(),
       block("peak", "Backbend", ["Bridge", peak("Wheel")]),
