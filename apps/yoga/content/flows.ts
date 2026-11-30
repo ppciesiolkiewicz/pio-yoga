@@ -651,9 +651,9 @@ export const classes: ClassPlan[] = [
           n: "Seated reach-outs",
           note: "twist the palm and turn the neck; try different angles for the arms",
         },
-        "Seated cactus",
+        "Seated eagle arms",
       ]),
-      block("flow", "3 · Low lunge", ["Low lunge", "Low lunge twist", "Low lunge eagle arms", "Reverse low lunge"]),
+      block("flow", "3 · Low lunge", ["Low lunge", "Low lunge twist", { n: "Low lunge cactus", note: "or eagle arms" }, "Reverse low lunge"]),
       vin(),
       block("peak", "Backbend", ["Bridge", peak("Wheel")]),
       block("cooldown", undefined, [
