@@ -613,6 +613,59 @@ export const classes: ClassPlan[] = [
       use("closing-words"),
     ],
   },
+
+  {
+    slug: "chill-flow",
+    title: "Chill flow",
+    subtitle: "Low lunges, shoulder opening, bridge to wheel",
+    focus: ["Grounding", "Hips", "Shoulders", "Backbends"],
+    peaks: ["Wheel"],
+    parts: [
+      block("arrive", undefined, ["Breathing meditation", "Trataka or breathwork"]),
+      block("warmup", "Neck & body", [
+        { n: "Neck circles", note: "both sides" },
+        { n: "Full body circles", note: "both sides" },
+        { n: "Side bend", note: "both sides" },
+        "Give yourself a hug",
+      ]),
+      block("warmup", "Shoulders & wrists", ["Shoulder circles", "Wrist warm-up"]),
+      block("warmup", "Tabletop", [
+        "Cat–cow",
+        "Dancing lion",
+        "Hip mobility circles",
+        "Isolations",
+        "Easy twist",
+        "Thread the needle",
+      ]),
+      block("flow", "1 · Low lunge", [
+        "Low lunge",
+        "Half hanumasana",
+        "Low lunge",
+        "Low lunge twist",
+        "Reverse low lunge",
+        "Lizard",
+      ]),
+      vin(),
+      block("flow", "2 · Seated", [
+        {
+          n: "Seated reach-outs",
+          note: "twist the palm and turn the neck; try different angles for the arms",
+        },
+        "Seated cactus",
+      ]),
+      block("flow", "3 · Low lunge", ["Low lunge", "Low lunge twist", "Low lunge cactus", "Reverse low lunge"]),
+      vin(),
+      block("peak", "Backbend", ["Bridge", peak("Wheel")]),
+      block("cooldown", undefined, [
+        "Shiva twist",
+        "Seated wide-legged forward fold",
+        "Seated forward fold",
+        "Broken wing",
+        "Supine twist",
+      ]),
+      block("rest", undefined, ["Savasana"]),
+    ],
+  },
 ];
 
 /** Poses to keep practising (personal list, not a class). */
