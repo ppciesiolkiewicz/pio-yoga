@@ -46,7 +46,12 @@ export type Piece = {
   steps: Step[];
 };
 
-export type Part = { use: string; note?: string } | Step;
+/**
+ * A building block used in a class. `only` lists the poses to show from it (by name, any case);
+ * leave it out to show the whole block. A group stays if any of its poses is picked.
+ */
+export type UsePart = { use: string; note?: string; only?: string[] };
+export type Part = UsePart | Step;
 
 export type ClassPlan = {
   slug: string;
@@ -75,7 +80,7 @@ const block = (type: BlockType, title: string | undefined, items: Item[], note?:
 });
 const vin = (note?: string): Step => ({ kind: "vinyasa", note });
 const ladder = (title: string, rounds: Round[], note?: string): Step => ({ kind: "ladder", title, rounds, note });
-const use = (id: string, note?: string): Part => ({ use: id, note });
+const use = (id: string, note?: string, only?: string[]): Part => ({ use: id, note, only });
 
 // --- building blocks ---------------------------------------------------------
 export const pieces: Piece[] = [
@@ -645,10 +650,14 @@ export const classes: ClassPlan[] = [
         "Give yourself a hug",
       ]),
       block("warmup", "Shoulders & wrists", ["Shoulder circles", "Wrist warm-up"]),
-      use(
-        "tabletop-series",
-        "Today: cat–cow, dancing lion, hip circles, isolations, then easy twist and thread the needle.",
-      ),
+      use("tabletop-series", undefined, [
+        "Cat–cow",
+        "Dancing lion",
+        "Hip circles",
+        "Isolations",
+        "Easy twist",
+        "Thread the needle",
+      ]),
       block("flow", "1 · Low lunge", [
         "Low lunge",
         "Half hanumasana",
@@ -659,7 +668,11 @@ export const classes: ClassPlan[] = [
         "Lizard",
       ]),
       vin(),
-      use("seated-shoulder-release"),
+      use("seated-shoulder-release", undefined, [
+        "Rotate the arms in opposite directions, twisting the palms",
+        "Reach out towards the palm, look at it, hold",
+        "Slowly turn the neck the other way, hold",
+      ]),
       block("flow", "2 · Seated", ["Seated eagle arms"]),
       block("flow", "3 · Low lunge", ["Low lunge", "Low lunge twist", { n: "Low lunge cactus", note: "or eagle arms" }, "Reverse low lunge"]),
       vin(),
@@ -694,7 +707,7 @@ export const practiceList: string[] = [
 ];
 
 // --- connections -------------------------------------------------------------
-export function isUse(part: Part): part is { use: string; note?: string } {
+export function isUse(part: Part): part is UsePart {
   return "use" in part;
 }
 
@@ -702,6 +715,42 @@ export function getPiece(id: string): Piece {
   const piece = pieces.find((p) => p.id === id);
   if (!piece) throw new Error(`Unknown building block: ${id}`);
   return piece;
+}
+
+const poseKey = (n: string) => n.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+function pickItems(items: Item[], wanted: Set<string>, found: Set<string>): Item[] {
+  return items.flatMap((i): Item[] => {
+    if (typeof i !== "string" && "group" in i) {
+      const group = pickItems(i.group, wanted, found);
+      return group.length ? [{ ...i, group }] : [];
+    }
+    const k = poseKey(typeof i === "string" ? i : i.n);
+    if (!wanted.has(k)) return [];
+    found.add(k);
+    // A pose picked for the class is part of it, not optional.
+    if (typeof i !== "string" && i.tags?.includes("optional")) {
+      const tags = i.tags.filter((t) => t !== "optional");
+      return [{ ...i, tags: tags.length ? tags : undefined }];
+    }
+    return [i];
+  });
+}
+
+/** The steps of a building block as a class uses it: only the picked poses, if it picks any. */
+export function stepsFor(part: UsePart): Step[] {
+  const piece = getPiece(part.use);
+  if (!part.only) return piece.steps;
+  const wanted = new Set(part.only.map(poseKey));
+  const found = new Set<string>();
+  const steps = piece.steps.flatMap((s): Step[] => {
+    if (s.kind !== "block") return [s];
+    const items = pickItems(s.items, wanted, found);
+    return items.length ? [{ ...s, items }] : [];
+  });
+  const missing = part.only.filter((n) => !found.has(poseKey(n)));
+  if (missing.length) throw new Error(`"${piece.title}" has no pose called: ${missing.join(", ")}`);
+  return steps;
 }
 
 /** Building blocks a piece pulls in itself (e.g. an interlude inside a ladder round). */
