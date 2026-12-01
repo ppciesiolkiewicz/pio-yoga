@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { BlockType, Item, Part, Pose, Round, Step, Tag } from "@/content/flows";
-import { getPiece, isUse } from "@/content/flows";
+import { getPiece, isUse, stepsFor } from "@/content/flows";
 
 const TYPE_LABEL: Record<BlockType, string> = {
   arrive: "Arrive",
@@ -273,7 +273,7 @@ export function StepView({ step }: { step: Step }) {
 
 /** The role colour of a class part (used for its dot on the timeline). */
 export function partType(part: Part): string {
-  const step = isUse(part) ? getPiece(part.use).steps[0] : part;
+  const step = isUse(part) ? stepsFor(part)[0] : part;
   if (!step) return "flow";
   if (step.kind === "block") return step.type;
   if (step.kind === "words") return "closing";
@@ -340,9 +340,10 @@ export function PartView({ part }: { part: Part }) {
     <div className="uses">
       <a className="uses-link" href={`#block-${piece.id}`}>
         <span aria-hidden="true">◇</span> Building block: {piece.title}
+        {part.only && <span className="uses-picked"> (picked poses)</span>}
       </a>
       {part.note && <p className="bnote">{part.note}</p>}
-      {piece.steps.map((s, i) => (
+      {stepsFor(part).map((s, i) => (
         <StepView key={i} step={s} />
       ))}
     </div>
