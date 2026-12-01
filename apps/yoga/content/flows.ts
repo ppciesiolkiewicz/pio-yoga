@@ -638,9 +638,9 @@ export const classes: ClassPlan[] = [
   {
     slug: "chill-flow",
     title: "Chill flow",
-    subtitle: "Low lunges, shoulder opening, bridge to wheel",
-    focus: ["Grounding", "Hips", "Shoulders", "Backbends"],
-    peaks: ["Wheel"],
+    subtitle: "Low lunges and shoulder opening, to cow face",
+    focus: ["Grounding", "Hips", "Shoulders"],
+    peaks: ["Cow face"],
     parts: [
       block("arrive", undefined, ["Breathing meditation", "Trataka or breathwork"]),
       block("warmup", "Neck & body", [
@@ -676,7 +676,10 @@ export const classes: ClassPlan[] = [
       block("flow", "2 · Seated", ["Seated eagle arms"]),
       block("flow", "3 · Low lunge", ["Low lunge", "Low lunge twist", { n: "Low lunge cactus", note: "or eagle arms" }, "Reverse low lunge"]),
       vin(),
-      block("peak", "Backbend", ["Bridge", peak("Wheel")]),
+      block("peak", "Hips & shoulders", [
+        { n: "Cow face legs", note: "stack the knees; fold forward if it's easy" },
+        peak("Cow face", "eagle arms or a strap if the hands don't meet"),
+      ]),
       block("cooldown", undefined, [
         "Shiva twist",
         "Seated wide-legged forward fold",
