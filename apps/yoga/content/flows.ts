@@ -758,6 +758,82 @@ export const classes: ClassPlan[] = [
       block("rest", undefined, ["Savasana"]),
     ],
   },
+
+  {
+    slug: "chill-flow-3",
+    title: "Chill flow 3",
+    subtitle: "Timed evening version: malasana, low lunges, cow face, tittibhasana",
+    duration: "60 min",
+    focus: ["Grounding", "Hips", "Shoulders"],
+    peaks: ["Cow face", "Tittibhasana"],
+    note:
+      "Goals, as in the original Chill flow: grounding, opening the hips, opening the shoulders. Chill flow 2 with timings that add up to 60 min, Sanskrit names, an easier option for each bigger pose, and a calm evening pace. Props: 2 blocks, a blanket, a strap. Ask about knees, wrists and shoulders at the start.",
+    parts: [
+      block("arrive", "5 min", [
+        "Breathing meditation",
+        { n: "Trataka or breathwork", note: "evening: long exhales, e.g. 4 in / 6 out" },
+      ]),
+      block("warmup", "Neck, body, shoulders & wrists · 5 min", [
+        { n: "Neck circles", note: "both sides" },
+        { n: "Full body circles", note: "both sides" },
+        { n: "Side bend", note: "both sides" },
+        "Give yourself a hug",
+        "Shoulder circles",
+        { n: "Wrist warm-up", note: "extra time: tittibhasana loads the wrists" },
+      ]),
+      use("tabletop-series", "6 min · knees on a blanket if they're sensitive", [
+        "Cat–cow",
+        "Dancing lion",
+        "Hip circles",
+        "Easy twist",
+        "Thread the needle",
+      ]),
+      block("warmup", "Malasana & garland · 5 min", [
+        { n: "Malasana", note: "garland pose · easier: sit on a block, or blanket under the heels" },
+        { n: "Garland twist", note: "parivrtta malasana · prayer hands, both sides" },
+        dyn("Malasana → forward fold", "×3–5, slow"),
+      ]),
+      block("flow", "1 · Low lunge · 8 min", [
+        { n: "Low lunge", note: "anjaneyasana · blanket under the back knee" },
+        { n: "Half hanumasana", note: "ardha hanumanasana · blocks under the hands" },
+        "Low lunge",
+        { n: "Low lunge twist", note: "parivrtta anjaneyasana" },
+        "Low lunge cactus",
+        "Reverse low lunge",
+        { n: "Lizard", note: "utthan pristhasana · easier: hands on blocks, back knee down" },
+      ]),
+      vin("or step back to tabletop and child's pose"),
+      use("seated-shoulder-release", "5 min, with seated eagle arms at the end", [
+        "Rotate the arms in opposite directions, twisting the palms",
+        "Reach out towards the palm, look at it, hold",
+        "Slowly turn the neck the other way, hold",
+      ]),
+      block("flow", "3 · Low lunge · 5 min", [
+        "Low lunge",
+        "Low lunge twist",
+        { n: "Low lunge cactus", note: "or eagle arms" },
+        "Reverse low lunge",
+      ]),
+      block("peak", "Hips & shoulders · 6 min", [
+        { n: "Cow face legs", note: "gomukhasana legs · easier: sit on a block, or one leg straight" },
+        peak("Cow face", "gomukhasana · strap between the hands if they don't meet"),
+      ]),
+      block("peak", "Tittibhasana (optional) · 4 min", [
+        { n: "Malasana", note: "feet hip-width, hands inside the feet" },
+        { n: "Shoulders under the knees", note: "palms flat behind the heels" },
+        { n: "Sit back onto the arms, lift the feet", note: "easier: stay here, or a block under the seat" },
+        peak("Tittibhasana", "firefly · straighten the legs only if the feet lift easily"),
+      ]),
+      block("cooldown", "7 min", [
+        "Shiva twist",
+        { n: "Seated wide-legged forward fold", note: "upavistha konasana · sit on a blanket" },
+        { n: "Seated forward fold", note: "paschimottanasana · bend the knees freely" },
+        "Broken wing",
+        { n: "Supine twist", note: "supta matsyendrasana" },
+      ]),
+      block("rest", "4 min", [{ n: "Savasana", note: "blanket under the knees, cover up if it's cold" }]),
+    ],
+  },
 ];
 
 /** Poses to keep practising (personal list, not a class). */
