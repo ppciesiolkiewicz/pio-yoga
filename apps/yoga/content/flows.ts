@@ -690,6 +690,74 @@ export const classes: ClassPlan[] = [
       block("rest", undefined, ["Savasana"]),
     ],
   },
+
+  {
+    slug: "chill-flow-2",
+    title: "Chill flow 2",
+    subtitle: "Malasana warm-up, low lunges, to cow face and tittibhasana",
+    focus: ["Grounding", "Hips", "Shoulders"],
+    peaks: ["Cow face", "Tittibhasana"],
+    note: "A variation of Chill flow: malasana in the warm-up and an optional tittibhasana (firefly).",
+    parts: [
+      block("arrive", undefined, ["Breathing meditation", "Trataka or breathwork"]),
+      block("warmup", "Neck & body", [
+        { n: "Neck circles", note: "both sides" },
+        { n: "Full body circles", note: "both sides" },
+        { n: "Side bend", note: "both sides" },
+        "Give yourself a hug",
+      ]),
+      block("warmup", "Shoulders & wrists", ["Shoulder circles", "Wrist warm-up"]),
+      use("tabletop-series", undefined, [
+        "Cat–cow",
+        "Dancing lion",
+        "Hip circles",
+        "Isolations",
+        "Easy twist",
+        "Thread the needle",
+      ]),
+      block("warmup", "Malasana & garland", [
+        { n: "Malasana", note: "heels down or on a blanket; elbows press the knees open" },
+        { n: "Garland twist", note: "prayer hands, elbow outside the knee, both sides" },
+        dyn("Malasana → forward fold", "lift the hips, lower back down, ×3–5"),
+      ]),
+      block("flow", "1 · Low lunge", [
+        "Low lunge",
+        "Half hanumasana",
+        "Low lunge",
+        "Low lunge twist",
+        "Low lunge cactus",
+        "Reverse low lunge",
+        "Lizard",
+      ]),
+      vin(),
+      use("seated-shoulder-release", undefined, [
+        "Rotate the arms in opposite directions, twisting the palms",
+        "Reach out towards the palm, look at it, hold",
+        "Slowly turn the neck the other way, hold",
+      ]),
+      block("flow", "2 · Seated", ["Seated eagle arms"]),
+      block("flow", "3 · Low lunge", ["Low lunge", "Low lunge twist", { n: "Low lunge cactus", note: "or eagle arms" }, "Reverse low lunge"]),
+      vin(),
+      block("peak", "Hips & shoulders", [
+        { n: "Cow face legs", note: "stack the knees; fold forward if it's easy" },
+        peak("Cow face", "eagle arms or a strap if the hands don't meet"),
+      ]),
+      block("peak", "Tittibhasana (optional)", [
+        { n: "Malasana", note: "feet hip-width, hands inside the feet" },
+        { n: "Shoulders under the knees", note: "thread the arms behind the legs, palms flat" },
+        "Sit back onto the arms, lift the feet",
+        peak("Tittibhasana", "firefly: straighten the legs if you can; stay with feet lifted otherwise"),
+      ]),
+      block("cooldown", undefined, [
+        "Shiva twist",
+        "Seated wide-legged forward fold",
+        "Seated forward fold",
+        "Broken wing",
+        "Supine twist",
+      ]),
+      block("rest", undefined, ["Savasana"]),
+    ],
+  },
 ];
 
 /** Poses to keep practising (personal list, not a class). */
